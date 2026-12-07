@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لمسة — تنظيف منازل ومكاتب بمعايير فندقية</title>
+<meta name="description" content="لمسة: خدمة تنظيف منازل ومكاتب في القاهرة والجيزة. فريق مدرّب، مواد آمنة، مواعيد دقيقة، وضمان إعادة الخدمة.">
+<meta property="og:title" content="لمسة — تنظيف منازل ومكاتب بمعايير فندقية">
+<meta property="og:description" content="فريق مدرّب، مواد آمنة على الأطفال، وضمان إعادة الخدمة مجانًا خلال 24 ساعة.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B3B34'/%3E%3Cpath d='M18 40c6-14 14-20 28-22-4 12-12 20-28 22z' fill='%23F5C46B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B3B34;
+    --ink-2:#124A41;
+    --accent:#F5C46B;
+    --accent-2:#E9A93F;
+    --paper:#FAF7F2;
+    --card:#FFFFFF;
+    --muted:#5C6B67;
+    --line:#E4DED4;
+    --radius:20px;
+    --shadow:0 18px 40px -24px rgba(11,59,52,.45);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Tajawal","Cairo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:"Cairo","Tajawal",sans-serif;line-height:1.35;margin:0}
+  p{margin:0}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{width:min(1120px,92vw);margin-inline:auto}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+    padding:.9rem 1.6rem;border-radius:999px;font-weight:700;font-family:"Cairo",sans-serif;
+    border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+    font-size:1rem;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--accent);color:var(--ink);box-shadow:0 14px 26px -16px rgba(233,169,63,.9)}
+  .btn-primary:hover{background:var(--accent-2)}
+  .btn-ghost{background:transparent;color:var(--paper);border-color:rgba(250,247,242,.35)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .btn-dark{background:var(--ink);color:var(--paper)}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.5rem;font-size:.85rem;font-weight:700;
+    color:var(--ink-2);background:rgba(245,196,107,.28);border:1px solid rgba(245,196,107,.55);
+    padding:.35rem .9rem;border-radius:999px;
+  }
+  /* ---------- header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;background:rgba(250,247,242,.86);
+    backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .2s ease,box-shadow .2s ease;
+  }
+  header.site.scrolled{border-color:var(--line);box-shadow:0 10px 30px -26px rgba(11,59,52,.6)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0}
+  .brand{display:flex;align-items:center;gap:.6rem;font-family:"Cairo",sans-serif;font-weight:800;font-size:1.25rem}
+  .brand-mark{
+    width:38px;height:38px;border-radius:12px;background:var(--ink);display:grid;place-items:center;flex:none;
+  }
+  .brand-mark svg{width:20px;height:20px}
+  .nav-links{display:flex;align-items:center;gap:1.6rem;font-weight:600;font-size:.95rem;color:var(--ink-2)}
+  .nav-links a{position:relative;padding-bottom:2px}
+  .nav-links a::after{
+    content:"";position:absolute;inset-inline:0;bottom:-2px;height:2px;background:var(--accent-2);
+    transform:scaleX(0);transform-origin:right;transition:transform .22s ease;
+  }
+  .nav-links a:hover::after{transform:scaleX(1)}
+  .nav-actions{display:flex;align-items:center;gap:.6rem}
+  .menu-toggle{display:none;background:none;border:1px solid var(--line);border-radius:12px;padding:.5rem .7rem;cursor:pointer}
+  .menu-toggle span{display:block;width:20px;height:2px;background:var(--ink);margin:4px 0;border-radius:2px}
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;background:radial-gradient(120% 120% at 85% 0%,#14574C 0%,var(--ink) 55%,#082B26 100%);color:var(--paper);padding:4.5rem 0 5.5rem}
+  .hero::before{
+    content:"";position:absolute;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle,rgba(245,196,107,.22),transparent 68%);
+    top:-180px;inset-inline-start:-140px;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;opacity:.16;
+    background-image:linear-gradient(rgba(250,247,242,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(250,247,242,.18) 1px,transparent 1px);
+    background-size:64px 64px;mask-image:radial-gradient(circle at 30% 20%,#000 0%,transparent 72%);
+  }
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+  .hero h1{font-size:clamp(2rem,4.4vw,3.4rem);font-weight:800;margin:1rem 0 1rem;letter-spacing:-.5px}
+  .hero h1 em{font-style:normal;color:var(--accent);position:relative}
+  .hero h1 em::after{
+    content:"";position:absolute;inset-inline:0;bottom:.08em;height:.32em;background:rgba(245,196,107,.24);border-radius:6px;z-index:-1;
+  }
+  .hero p.lead{font-size:1.1rem;color:rgba(250,247,242,.82);max-width:34ch}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+  .hero-stats{display:flex;gap:2rem;margin-top:2.4rem;flex-wrap:wrap}
+  .hero-stats b{display:block;font-family:"Cairo",sans-serif;font-size:1.6rem;color:var(--accent)}
+  .hero-stats span{font-size:.85rem;color:rgba(250,247,242,.7)}
+  .hero-card{
+    position:relative;background:rgba(250,247,242,.07);border:1px solid rgba(250,247,242,.16);
+    border-radius:26px;padding:1.6rem;backdrop-filter:blur(6px);box-shadow:0 40px 80px -50px rgba(0,0,0,.9);
+  }
+  .hero-card h4{font-size:1rem;color:var(--paper);margin-bottom:1rem}
+  .slot{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 1rem;border-radius:14px;background:rgba(250,247,242,.06);border:1px solid rgba(250,247,242,.1);margin-bottom:.6rem;font-size:.92rem}
+  .slot .dot{width:9px;height:9px;border-radius:50%;background:#7FE0B0;flex:none;box-shadow:0 0 0 4px rgba(127,224,176,.18)}
+  .slot.full .dot{background:var(--accent);box-shadow:0 0 0 4px rgba(245,196,107,.18)}
+  .slot small{color:rgba(250,247,242,.62);display:block;font-size:.78rem}
+  .hero-card .note{margin-top:1rem;font-size:.8rem;color:rgba(250,247,242,.6)}
+  /* ---------- trust strip ---------- */
+  .strip{background:var(--card);border-bottom:1px solid var(--line)}
+  .strip-inner{display:flex;flex-wrap:wrap;gap:1.4rem 2.6rem;align-items:center;justify-content:space-between;padding:1.1rem 0;font-size:.9rem;color:var(--muted);font-weight:600}
+  .strip-inner span{display:inline-flex;align-items:center;gap:.5rem}
+  .strip-inner svg{width:18px;height:18px;flex:none;color:var(--ink-2)}
+  /* ---------- sections ---------- */
+  section.block{padding:4.5rem 0}
+  .head{max-width:56ch;margin-bottom:2.6rem}
+  .head h2{font-size:clamp(1.6rem,2.8vw,2.3rem);font-weight:800;margin:.8rem 0 .7rem}
+  .head p{color:var(--muted);font-size:1.02rem}
+  .grid{display:grid;gap:1.2rem}
+  .grid-4{grid-template-columns:repeat(4,1fr)}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;box-shadow:var(--shadow);transition:transform .2s ease,border-color .2s ease}
+  .card:hover{transform:translateY(-4px);border-color:rgba(245,196,107,.8)}
+  .card .ico{width:46px;height:46px;border-radius:14px;background:rgba(11,59,52,.07);display:grid;place-items:center;margin-bottom:1rem;color:var(--ink)}
+  .card .ico svg{width:24px;height:24px}
+  .card h3{font-size:1.08rem;margin-bottom:.5rem}
+  .card p{color:var(--muted);font-size:.95rem}
+  /* steps */
+  .steps{counter-reset:step;display:grid;gap:1.2rem;grid-template-columns:repeat(3,1fr)}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.7rem 1.5rem;position:relative;overflow:hidden}
+  .step::before{
+    counter-increment:step;content:counter(step,arabic-indic);
+    position:absolute;top:-.4rem;inset-inline-start:1rem;font-family:"Cairo",sans-serif;font-size:4rem;font-weight:800;
+    color:rgba(11,59,52,.06);
+  }
+  .step h3{font-size:1.05rem;margin-bottom:.45rem}
+  .step p{color:var(--muted);font-size:.94rem}
+  /* pricing */
+  .plans{display:grid;gap:1.2rem;grid-template-columns:repeat(3,1fr);align-items:stretch}
+  .plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:1.8rem 1.6rem;display:flex;flex-direction:column;gap:1rem;box-shadow:var(--shadow)}
+  .plan.featured{background:var(--ink);color:var(--paper);border-color:var(--ink);transform:translateY(-6px)}
+  .plan.featured .price{color:var(--accent)}
+  .plan.featured .plan-sub{color:rgba(250,247,242,.72)}
+  .plan.featured li{color:rgba(250,247,242,.88)}
+  .plan.featured li svg{color:var(--accent)}
+  .plan h3{font-size:1.15rem}
+  .price{font-family:"Cairo",sans-serif;font-size:2.2rem;font-weight:800;line-height:1}
+  .price small{font-size:.85rem;font-weight:600;color:var(--muted)}
+  .plan-sub{font-size:.9rem;color:var(--muted)}
+  .plan ul{list-style:none;padding:0;margin:0;display:grid;gap:.6rem;font-size:.94rem}
+  .plan li{display:flex;gap:.55rem;align-items:flex-start;color:var(--ink-2)}
+  .plan li svg{width:18px;height:18px;flex:none;margin-top:.28rem;color:var(--ink-2)}
+  .plan .btn{margin-top:auto;width:100%}
+  .plan-badge{align-self:flex-start;font-size:.75rem;font-weight:700;background:var(--accent);color:var(--ink);padding:.25rem .7rem;border-radius:999px}
+  /* testimonials */
+  .quote{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;box-shadow:var(--shadow)}
+  .quote p{font-size:.98rem;color:var(--ink-2)}
+  .stars{color:var(--accent-2);letter-spacing:2px;font-size:1rem;margin-bottom:.6rem}
+  .who{display:flex;align-items:center;gap:.7rem;margin-top:1.1rem}
+  .avatar{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--accent);display:grid;place-items:center;font-weight:700;font-family:"Cairo",sans-serif}
+  .who b{display:block;font-size:.92rem}
+  .who span{font-size:.8rem;color:var(--muted)}
+  /* faq */
+  .faq{display:grid;gap:.8rem;max-width:820px}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.2rem}
+  .faq details[open]{border-color:rgba(245,196,107,.8)}
+  .faq summary{font-family:"Cairo",sans-serif;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:1.4rem;color:var(--accent-2);line-height:1}
+  .faq details[open] summary::after{content:"–"}
+  .faq p{color:var(--muted);font-size:.95rem;margin-top:.6rem}
+  /* cta form */
+  .cta-band{background:linear-gradient(135deg,var(--ink) 0%,#14574C 100%);color:var(--paper);border-radius:32px;padding:3rem;position:relative;overflow:hidden}
+  .cta-band::after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(245,196,107,.24),transparent 70%);bottom:-160px;inset-inline-end:-80px}
+  .cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center;position:relative}
+  .cta-grid h2{font-size:clamp(1.5rem,2.6vw,2.1rem);margin-bottom:.7rem}
+  .cta-grid p{color:rgba(250,247,242,.8)}
+  form.book{display:grid;gap:.7rem;background:rgba(250,247,242,.08);border:1px solid rgba(250,247,242,.18);padding:1.4rem;border-radius:20px}
+  form.book label{font-size:.82rem;color:rgba(250,247,242,.72);font-weight:600}
+  form.book input,form.book select{
+    width:100%;padding:.8rem 1rem;border-radius:12px;border:1px solid rgba(250,247,242,.22);
+    background:rgba(11,59,52,.45);color:var(--paper);font-family:inherit;font-size:.95rem;
+  }
+  form.book input::placeholder{color:rgba(250,247,242,.45)}
+  form.book input:focus,form.book select:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .form-msg{font-size:.85rem;color:var(--accent);min-height:1.2rem}
+  /* footer */
+  footer.site{background:#082B26;color:rgba(250,247,242,.75);padding:3rem 0 1.6rem;margin-top:4.5rem}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem;padding-bottom:2rem;border-bottom:1px solid rgba(250,247,242,.12)}
+  .foot-grid h4{color:var(--paper);font-size:.95rem;margin-bottom:.8rem}
+  .foot-grid ul{list-style:none;padding:0;margin:0;display:grid;gap:.5rem;font-size:.9rem}
+  .foot-grid a:hover{color:var(--accent)}
+  .foot-bottom{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;padding-top:1.2rem;font-size:.82rem;color:rgba(250,247,242,.55)}
+  .demo-flag{background:rgba(245,196,107,.14);border:1px dashed rgba(245,196,107,.6);color:var(--accent);border-radius:12px;padding:.6rem .9rem;font-size:.82rem;margin-top:1.2rem;display:inline-block}
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+  /* ---------- responsive ---------- */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;gap:2.2rem}
+    .grid-4{grid-template-columns:repeat(2,1fr)}
+    .plans{grid-template-columns:1fr}
+    .plan.featured{transform:none}
+    .cta-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:760px){
+    .nav-links{
+      position:absolute;top:100%;inset-inline:4vw;background:var(--card);border:1px solid var(--line);
+      border-radius:16px;flex-direction:column;align-items:stretch;gap:0;padding:.5rem;box-shadow:var(--shadow);
+      display:none;
+    }
+    .nav-links.open{display:flex}
+    .nav-links a{padding:.75rem 1rem;border-radius:10px}
+    .nav-links a:hover{background:rgba(11,59,52,.05)}
+    .menu-toggle{display:block}
+    .nav-actions .btn-dark{display:none}
+    .hero{padding:3rem 0 3.6rem}
+    .grid-4,.grid-3,.steps{grid-template-columns:1fr}
+    section.block{padding:3rem 0}
+    .cta-band{padding:1.8rem;border-radius:24px}
+    .hero-stats{gap:1.4rem}
+  }
+</style>
+</head>
+<body>
+
+<header class="site" id="siteHeader">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="لمسة">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 18c4-10 9-13 17-14-2 8-8 13-17 14Z" fill="#F5C46B"/></svg>
+      </span>
+      لمسة
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="التنقل الرئيسي">
+      <a href="#services">الخدمات</a>
+      <a href="#how">طريقة العمل</a>
+      <a href="#pricing">الأسعار</a>
+      <a href="#faq">أسئلة شائعة</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary" href="#book">احجز الآن</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="القائمة" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">خدمة تعمل في القاهرة والجيزة</span>
+        <h1>تنظيف المنزل والمكتب <em>بمعايير فندقية</em>، بدون ما تضيّع يومك.</h1>
+        <p class="lead">فريق مدرّب، مواد آمنة على الأطفال والحيوانات، ومواعيد نصلها في وقتها. ولو مش راضي، نعيد الخدمة خلال ٢٤ ساعة مجانًا.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#book">احجز موعدك</a>
+          <a class="btn btn-ghost" href="#pricing">شوف الأسعار</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>+٢٤٠٠</b><span>عميل في القاهرة والجيزة</span></div>
+          <div><b>٤.٩/٥</b><span>متوسط تقييم العملاء</span></div>
+          <div><b>٢٤ ساعة</b><span>ضمان إعادة الخدمة</span></div>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="مواعيد متاحة اليوم">
+        <h4>مواعيد متاحة خلال الأسبوع</h4>
+        <div class="slot">
+          <span><span class="dot"></span> الثلاثاء · ١٠ صباحًا</span>
+          <small>متاح</small>
+        </div>
+        <div class="slot full">
+          <span><span class="dot"></span> الأربعاء · ٢ ظهرًا</span>
+          <small>آخر مكانين</small>
+        </div>
+        <div class="slot">
+          <span><span class="dot"></span> الخميس · ٥ مساءً</span>
+          <small>متاح</small>
+        </div>
+        <p class="note">الحجز المسبق بيضمن لك نفس الفريق في كل زيارة.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <div class="strip">
+    <div class="wrap strip-inner">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v6c0 5-3 7.5-7 9-4-1.5-7-4-7-9V6l7-3z"/></svg> فريق موظّف وليس عمالة يومية</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12l5 5L20 6"/></svg> مواد معتمدة وآمنة على الأطفال</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg> التزام بالمواعيد أو خصم ١٠٪</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M4 10h16"/></svg> دفع بعد الخدمة أو أونلاين</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="block" id="services">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">الخدمات</span>
+        <h2>أربع خدمات تغطي البيت والمكتب</h2>
+        <p>كل خدمة بفريق مخصص وقائمة أعمال واضحة، تقدر تتابعها خطوة بخطوة.</p>
+      </div>
+      <div class="grid grid-4">
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7"/><path d="M5 10v9h14v-9"/></svg></div>
+          <h3>تنظيف المنازل</h3>
+          <p>تنظيف شامل للغرف والمطبخ والحمامات، مع تلميع الأسطح وتعقيم نقاط التلامس.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5h8v2"/></svg></div>
+          <h3>تنظيف المكاتب</h3>
+          <p>خدمة بعد ساعات العمل أو قبلها، للحفاظ على انطباع أول نظيف لكل زائر.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19c2-6 6-10 12-11"/><path d="M4 19h6"/></svg></div>
+          <h3>تنظيف بعد التشطيب</h3>
+          <p>إزالة مخلفات الدهانات والأسمنت وتلميع الأرضيات قبل السكن أو التسليم.</p>
+        </article>
+        <article class="card reveal">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M8 12h8M12 8v8"/></svg></div>
+          <h3>تعقيم وغسيل سجاد</h3>
+          <p>تعقيم بالبخار وغسيل سجاد وستائر داخل المكان، مع تجفيف سريع.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section class="block" id="how" style="background:linear-gradient(180deg,rgba(11,59,52,.04),transparent)">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">طريقة العمل</span>
+        <h2>من الحجز للتسليم في ثلاث خطوات</h2>
+        <p>مش محتاج تجهّز حاجة. إحنا بنيجي بكل الأدوات والمواد.</p>
+      </div>
+      <div class="steps">
+        <article class="step reveal">
+          <h3>١. احجز واختار الباقة</h3>
+          <p>حدد المكان والمساحة والموعد المناسب لك، وخلال دقائق يوصلك تأكيد الحجز.</p>
+        </article>
+        <article class="step reveal">
+          <h3>٢. الفريق ييجي في ميعاده</h3>
+          <p>فريق مدرّب بزي موحّد وأدواته معاه، بيفتح معاك قائمة الأعمال قبل البدء.</p>
+        </article>
+        <article class="step reveal">
+          <h3>٣. تسليم ومراجعة</h3>
+          <p>بنلف معاك على المكان، ولو فيه أي ملاحظة بنعالجها في نفس الزيارة.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="block" id="pricing">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">الأسعار</span>
+        <h2>أسعار واضحة، من غير مصاريف مخفية</h2>
+        <p>الأسعار تشمل الأدوات والمواد والانتقال داخل القاهرة والجيزة.</p>
+      </div>
+      <div class="plans">
+        <article class="plan reveal">
+          <h3>أساسية</h3>
+          <div class="price">٤٩٠ <small>ج.م / زيارة</small></div>
+          <p class="plan-sub">حتى ٩٠ متر — مناسبة للشقق الصغيرة</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg> غرفتان + مطبخ + حمام</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg> ٣ ساعات عمل بفرد واحد</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg> تعقيم نقاط التلامس</li>
+          </ul>
+          <a class="btn btn-dark" href="#book">اطلب الأساسية</a>
+        </article>
+        <article class="plan featured reveal">
+          <span class="plan-badge">الأكثر طلبًا</span>
+          <h3>شاملة</h3>
+          <div class="price">٨٩٠ <small>ج.م / زيارة</small></div>
+          <p class="plan-sub">حتى ١٨٠ متر — لفردين يعملان معًا</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg> كل الغرف + المطبخ + الحمامات</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg> ٥ ساعات بفردين</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg> تنظيف داخل الأجهزة</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg> تلميع الأرضيات</li>
+          </ul>
+          <a class="btn btn-primary" href="#book">اطلب الشاملة</a>
+        </article>
+        <article class="plan reveal">
+          <h3>مكتب</h3>
+          <div class="price">حسب المساحة</div>
+          <p class="plan-sub">عقود شهرية أو زيارة واحدة</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg> خدمة قبل أو بعد ساعات العمل</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg> تعقيم مكاتب وقاعات اجتماعات</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg> فاتورة شهرية موحدة</li>
+          </ul>
+          <a class="btn btn-dark" href="#book">اطلب عرض سعر</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="block" style="background:rgba(11,59,52,.04)">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">آراء العملاء</span>
+        <h2>بيقولوا إيه عن لمسة</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="quote reveal">
+          <div class="stars">★★★★★</div>
+          <p>«جالي نفس الفريق تاني زيارة، وعارفين البيت وترتيبه. الفرق واضح جدًا في المطبخ والحمام.»</p>
+          <div class="who"><span class="avatar">ن</span><div><b>نورا عبد الله</b><span>المعادي</span></div></div>
+        </article>
+        <article class="quote reveal">
+          <div class="stars">★★★★★</div>
+          <p>«بنعمل عقد شهري للمكتب. بينزلوا بعد الساعة ٧ وبيفضى المكان قبل ما نفتح الصبح.»</p>
+          <div class="who"><span class="avatar">م</span><div><b>محمد الشريف</b><span>مدير مكتب — مدينة نصر</span></div></div>
+        </article>
+        <article class="quote reveal">
+          <div class="stars">★★★★★</div>
+          <p>«تنظيف بعد التشطيب كان أهم خطوة قبل السكن. شالوا مخلفات الأسمنت من كل حاجة.»</p>
+          <div class="who"><span class="avatar">س</span><div><b>سارة فهمي</b><span>الشيخ زايد</span></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">أسئلة شائعة</span>
+        <h2>قبل ما تحجز</h2>
+      </div>
+      <div class="faq reveal">
+        <details open>
+          <summary>هل لازم أوفر أدوات أو مواد تنظيف؟</summary>
+          <p>لا. الفريق بييجي بكل الأدوات والمواد. لو عندك مادة معينة بتحبها، قولنا قبل الزيارة وإحنا نستخدمها.</p>
+        </details>
+        <details>
+          <summary>هل المواد آمنة على الأطفال والحيوانات؟</summary>
+          <p>بنستخدم مواد معتمدة وقابلة للاستخدام في وجود الأطفال، والفرق بيبعد أي مواد مركزة عن متناولهم أثناء العمل.</p>
+        </details>
+        <details>
+          <summary>إيه اللي بيحصل لو مش راضي عن الخدمة؟</summary>
+          <p>كلّمنا خلال ٢٤ ساعة من الزيارة، وإحنا نرجّع الفريق يعيد الجزء اللي مش عاجبك بدون أي تكلفة إضافية.</p>
+        </details>
+        <details>
+          <summary>إزاي أدفع؟</summary>
+          <p>تقدر تدفع كاش بعد انتهاء الخدمة، أو أونلاين قبل الموعد. الأسعار شاملة الانتقال داخل القاهرة والجيزة.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / BOOK -->
+  <section class="block" id="book" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-band">
+        <div class="cta-grid">
+          <div>
+            <h2>احجز زيارتك الأولى</h2>
+            <p>سيب بياناتك وهنكلمك خلال ساعة عمل واحدة لتأكيد الموعد وتفاصيل المكان.</p>
+            <div class="demo-flag">نموذج تصميم تجريبي — النموذج ده مش مربوط بنظام حجز حقيقي.</div>
+          </div>
+          <form class="book" id="bookForm" novalidate>
+            <div>
+              <label for="name">الاسم</label>
+              <input id="name" name="name" type="text" placeholder="اسمك الكامل" required>
+            </div>
+            <div>
+              <label for="phone">رقم الموبايل</label>
+              <input id="phone" name="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" required>
+            </div>
+            <div>
+              <label for="service">الخدمة المطلوبة</label>
+              <select id="service" name="service">
+                <option>تنظيف منزل — باقة أساسية</option>
+                <option>تنظيف منزل — باقة شاملة</option>
+                <option>تنظيف مكتب</option>
+                <option>تنظيف بعد التشطيب</option>
+                <option>تعقيم وغسيل سجاد</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" type="submit">أرسل الطلب</button>
+            <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top" style="color:var(--paper)">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18c4-10 9-13 17-14-2 8-8 13-17 14Z" fill="#F5C46B"/></svg></span>
+          لمسة
+        </a>
+        <p style="margin-top:.8rem;font-size:.9rem;max-width:32ch">خدمة تنظيف منازل ومكاتب تعمل في القاهرة والجيزة، بفريق موظّف وضمان إعادة الخدمة.</p>
+      </div>
+      <div>
+        <h4>الخدمات</h4>
+        <ul>
+          <li><a href="#services">تنظيف المنازل</a></li>
+          <li><a href="#services">تنظيف المكاتب</a></li>
+          <li><a href="#services">بعد التشطيب</a></li>
+          <li><a href="#services">تعقيم وغسيل سجاد</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>الشركة</h4>
+        <ul>
+          <li><a href="#how">طريقة العمل</a></li>
+          <li><a href="#pricing">الأسعار</a></li>
+          <li><a href="#faq">أسئلة شائعة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <ul>
+          <li><a href="#book">احجز موعد</a></li>
+          <li><a href="#top">واتساب</a></li>
+          <li><a href="#top">القاهرة والجيزة</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© ٢٠٢٦ لمسة — جميع الحقوق محفوظة.</span>
+      <span>صفحة هبوط توضيحية من إعداد مصطفى محمود.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // sticky header shadow
+  var header = document.getElementById('siteHeader');
+  var onScroll = function () {
+    header.classList.toggle('scrolled', window.scrollY > 8);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // mobile menu
+  var toggle = document.getElementById('menuToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    var open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  links.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // scroll reveal
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // demo form
+  var form = document.getElementById('bookForm');
+  var msg = document.getElementById('formMsg');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = form.name.value.trim();
+    var phone = form.phone.value.trim();
+    if (!name || !phone) {
+      msg.textContent = 'اكتب الاسم ورقم الموبايل الأول.';
+      return;
+    }
+    msg.textContent = 'تم استلام طلبك يا ' + name + '. ده نموذج تجريبي، مفيش حجز فعلي اتعمل.';
+    form.reset();
+  });
+</script>
+</body>
+</html>
